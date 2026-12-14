@@ -1,12 +1,17 @@
 from pathlib import Path
 
-ENTRY_TEXT = "My AI assistant set 12 reminders to drink water, then summarized my dehydration as 'a bold hydration strategy with room to grow.'"
+SETUP = "My AI assistant set 12 reminders to drink water,"
+PUNCHLINE = "then summarized my dehydration as 'a bold hydration strategy with room to grow.'"
 OUTPUT_PATH = Path("/output/entry.txt")
+
+
+def build_entry_text() -> str:
+    return " ".join((SETUP, PUNCHLINE))
 
 
 def main() -> None:
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_bytes(ENTRY_TEXT.encode("utf-8"))
+    OUTPUT_PATH.write_bytes(build_entry_text().encode("utf-8"))
 
 
 if __name__ == "__main__":
